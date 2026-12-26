@@ -1,0 +1,8 @@
+# Runtime dependencies for paper-to-academic-ppt skill scripts.
+# Tested versions in parentheses; minimums below are sufficient.
+# LibreOffice (soffice) is a system dependency for real PPTX->PDF rendering
+# (provided by the platform office-renderer); not installable via pip.
+python-pptx>=1.0.0   # tested 1.0.2 ; editable PPTX build/validation
+pymupdf>=1.24.0      # tested 1.28.2 ; PDF text/figure/table extraction
+pillow>=10.0.0       # tested 13.0.0 ; schematic previews, image sizing
+matplotlib>=3.8.0    # tested 3.11.2 ; font metrics + CJK font discovery
