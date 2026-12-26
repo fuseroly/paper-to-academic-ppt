@@ -1,0 +1,92 @@
+{
+  "deck": {
+    "title": "Attention Is All You Need",
+    "subtitle": "The Transformer: sequence transduction based solely on attention",
+    "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin",
+    "venue": "NIPS 2017",
+    "date": "2017",
+    "language": "en",
+    "audience": "ML reading group (mixed background)",
+    "time_minutes": 12,
+    "footer": "Attention Is All You Need — NIPS 2017"
+  },
+  "mode": "build",
+  "slides": [
+    {
+      "id": "s01", "role": "title",
+      "claim": "Attention Is All You Need: the Transformer",
+      "bullets": [],
+      "evidence": [{"kind": "section", "ref": "Abstract", "page": 1, "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.", "confidence": "high"}],
+      "notes": "Open with the bold claim of the title: attention alone, no recurrence or convolutions. Roadmap for the next twelve minutes: why recurrence is a bottleneck, the architecture, the translation evidence, then what is and is not established. Keep this under forty seconds."
+    },
+    {
+      "id": "s02", "role": "problem",
+      "claim": "Recurrent models are sequential, blocking parallelization",
+      "bullets": ["RNN/LSTM/GRU dominate sequence transduction", "Hidden state h_t depends on h_{t-1}", "Sequential computation precludes parallelization within examples"],
+      "evidence": [{"kind": "section", "ref": "Section 1", "page": 2, "quote": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths.", "confidence": "high"}],
+      "notes": "Transition from the title: the question is whether we can drop recurrence. Emphasize the mechanism — each hidden state waits on the previous one, so long sequences cannot be parallelized. If asked why this matters now, longer sequences make the sequential bottleneck the dominant cost."
+    },
+    {
+      "id": "s03", "role": "method",
+      "claim": "Transformer replaces recurrence with multi-head self-attention",
+      "bullets": ["Encoder-decoder built only from attention + feed-forward", "Scaled dot-product attention, h = 8 parallel heads", "Positional encoding injects order without recurrence"],
+      "figures": ["fig2"], "figure_layout": "right",
+      "evidence": [{"kind": "figure", "ref": "Fig. 2", "page": 4, "quote": "(left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.", "confidence": "high"}, {"kind": "section", "ref": "Section 3.2", "page": 4, "quote": "In this work we employ h = 8 parallel attention layers, or heads.", "confidence": "high"}],
+      "notes": "Walk the two panels: single attention on the left, several heads in parallel on the right. The point is that attention connects all positions directly, so computation parallelizes. If asked why eight heads, it lets the model attend to different representation subspaces; the ablation later shows head count matters."
+    },
+    {
+      "id": "s04", "role": "method",
+      "claim": "The full architecture stacks attention and feed-forward blocks",
+      "bullets": ["Encoder: 6 layers of self-attention + feed-forward", "Decoder: masked self-attention + encoder-decoder attention", "Residual connections and layer normalization around each sub-layer"],
+      "figures": ["fig1"], "figure_layout": "right",
+      "evidence": [{"kind": "figure", "ref": "Fig. 1", "page": 3, "quote": "The Transformer - model architecture.", "confidence": "high"}],
+      "notes": "Point at the encoder stack on the left and the decoder on the right. Stress the masking in the decoder — it preserves the autoregressive property so generation stays causal. This is a schematic of the architecture, not a measurement; the evidence comes next."
+    },
+    {
+      "id": "s05", "role": "evidence",
+      "claim": "28.4 BLEU on WMT14 EN-DE, beating ensembles by over 2.0",
+      "bullets": ["New state of the art: 28.4 BLEU (EN-DE)", "Outperforms prior best incl. ensembles by > 2.0 BLEU", "Trained 3.5 days on 8 P100 GPUs"],
+      "figures": ["tab2"], "figure_layout": "right",
+      "evidence": [{"kind": "table", "ref": "Table 2", "page": 8, "quote": "the big transformer model ... outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.", "confidence": "high"}, {"kind": "section", "ref": "Section 6.1", "page": 8, "quote": "Training took 3.5 days on 8 P100 GPUs.", "confidence": "high"}],
+      "notes": "Point at the bottom row of the table — the big Transformer. The takeaway is both quality and cost: it beats even ensembles while training in three and a half days. If asked about EN-FR, the table reports 41.8; note the body text quotes 41.0, a small inconsistency in the paper worth flagging honestly."
+    },
+    {
+      "id": "s06", "role": "evidence",
+      "claim": "Attention lowers per-layer complexity and sequential ops",
+      "bullets": ["Self-attention: O(n^2 d) per layer, O(1) sequential ops", "Recurrent: O(n d^2) per layer, O(n) sequential ops", "Constant sequential operations enable parallelism"],
+      "figures": ["tab1"], "figure_layout": "right",
+      "evidence": [{"kind": "table", "ref": "Table 1", "page": 6, "quote": "Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types.", "confidence": "high"}],
+      "notes": "This table explains why the speedup happens: self-attention needs a constant number of sequential operations regardless of sequence length, while recurrence needs n. The trade-off is the n-squared term, which is manageable for the sentence lengths here. If asked about very long sequences, that is exactly the limitation the authors flag for future work."
+    },
+    {
+      "id": "s07", "role": "evidence",
+      "claim": "Ablations confirm attention heads and components matter",
+      "bullets": ["Varying head count changes EN-DE perplexity", "Single-head attention is worse than multi-head", "Component variations reported on newstest2013 dev set"],
+      "figures": ["tab3"], "figure_layout": "right",
+      "evidence": [{"kind": "table", "ref": "Table 3", "page": 9, "quote": "Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013.", "confidence": "high"}],
+      "notes": "Walk a couple of rows: reducing heads hurts, and removing components degrades quality. The point is that the design choices are empirically justified, not arbitrary. Be precise that these are dev-set perplexities, not the final test BLEU — do not conflate the two."
+    },
+    {
+      "id": "s08", "role": "evidence",
+      "claim": "The Transformer generalizes to constituency parsing",
+      "bullets": ["Applied to English constituency parsing (WSJ Section 23)", "Works with both large and limited training data", "Shows the architecture is not translation-specific"],
+      "figures": ["tab4"], "figure_layout": "right",
+      "evidence": [{"kind": "table", "ref": "Table 4", "page": 10, "quote": "The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ).", "confidence": "high"}],
+      "notes": "Transition: beyond translation, the same architecture parses sentences. The takeaway is generality. If asked how it compares to task-specific parsers, point to the table rows; keep the claim to what the table actually shows."
+    },
+    {
+      "id": "s09", "role": "conclusion",
+      "claim": "First attention-only transduction model, new state of the art",
+      "bullets": ["First sequence transduction model based entirely on attention", "New state of the art on WMT14 EN-DE and EN-FR", "Trains significantly faster than recurrent/convolutional models"],
+      "evidence": [{"kind": "section", "ref": "Section 7", "page": 10, "quote": "we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.", "confidence": "high"}],
+      "notes": "Land the single message: attention alone is sufficient, and it is faster and better on these translation tasks. Keep the paper's scope — these are translation and parsing results, not a claim about every task. Transition to limits before Q&A."
+    },
+    {
+      "id": "s10", "role": "limits",
+      "claim": "Boundaries: tuned hyperparameters, qualitative attention views",
+      "bullets": ["Hyperparameters chosen on the development set", "Results use checkpoint averaging + beam search", "Attention visualizations are qualitative examples, not proofs"],
+      "evidence": [{"kind": "section", "ref": "Section 6.1", "page": 8, "quote": "These hyperparameters were chosen after experimentation on the development set.", "confidence": "high"}, {"kind": "figure", "ref": "Fig. 3", "page": 13, "quote": "An example of the attention mechanism following long-distance dependencies ... Best viewed in color.", "confidence": "medium"}, {"kind": "section", "ref": "Section 7", "page": 10, "quote": "plan to extend the Transformer to problems involving input and output modalities other than text", "confidence": "high"}],
+      "notes": "Be upfront about the boundaries: the numbers depend on dev-set tuning and decoding choices, and the attention pictures are illustrative examples rather than quantitative evidence. The authors themselves point to non-text modalities and long inputs as future work. Offer these as honest limits rather than over-claiming."
+    }
+  ]
+}

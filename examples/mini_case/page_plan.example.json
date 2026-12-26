@@ -1,0 +1,61 @@
+{
+  "_comment": "ILLUSTRATIVE example page_plan for the synthetic mini_case. NOT a formal case answer. Figure ids fig1/tab1 refer to the synthetic paper_excerpt.md; in a real run they come from extract_pdf.py's figures.json.",
+  "deck": {
+    "title": "Liquid Cooling Sustains Widget Throughput at High Ambient",
+    "subtitle": "A controlled bench study (synthetic example)",
+    "authors": "Example Author",
+    "venue": "Group meeting",
+    "date": "2026",
+    "language": "en",
+    "audience": "mixed background",
+    "time_minutes": 8,
+    "footer": "Synthetic example — paper-to-academic-ppt"
+  },
+  "mode": "build",
+  "slides": [
+    {
+      "id": "s01", "role": "title",
+      "claim": "Liquid cooling sustains widget throughput at high ambient",
+      "bullets": [],
+      "evidence": [{"kind": "section", "ref": "Abstract", "page": 1, "quote": "liquid cooling raises sustained throughput by 18% relative to air cooling at 40 °C ambient", "confidence": "high"}],
+      "notes": "Open with the practical stakes: throughput drops when widgets run hot. Roadmap: question, bench setup, the key comparison, then the boundary of the claim. Keep this under 30 seconds."
+    },
+    {
+      "id": "s02", "role": "problem",
+      "claim": "Does liquid cooling sustain throughput at 40 °C ambient?",
+      "bullets": ["Throughput degrades with temperature", "Prior work: air vs passive only", "Gap: liquid cooling at high ambient untested"],
+      "evidence": [{"kind": "section", "ref": "Section 1", "page": 1, "quote": "Prior work compared air and passive cooling but did not isolate liquid cooling at high ambient temperature.", "confidence": "high"}],
+      "notes": "Transition from the title: the open question is whether liquid cooling actually helps when the room is hot. Emphasize the gap — earlier studies never isolated liquid at high ambient. If asked why 40 °C, it is the stress condition chosen to expose thermal throttling."
+    },
+    {
+      "id": "s03", "role": "method",
+      "claim": "Controlled bench: 30 runs per regime at 40 °C, 10-min load",
+      "bullets": ["Three regimes: air, passive, liquid", "n = 30 runs each", "Throughput in ops/s, sustained 10 min"],
+      "evidence": [{"kind": "section", "ref": "Section 2", "page": 1, "quote": "Bench: 30 runs per regime, 40 °C ambient, 10-minute sustained load.", "confidence": "high"}],
+      "notes": "Walk the setup left to right. The point to stress is control: identical ambient and load, only cooling differs, so the comparison is fair. Anticipate 'why only 10 minutes?' — that is a stated limitation, flag it here and revisit on the limits slide."
+    },
+    {
+      "id": "s04", "role": "evidence",
+      "claim": "Liquid cooling yields 18% higher throughput than air",
+      "bullets": ["Air 1200, passive 1210, liquid 1416 ops/s", "Liquid vs air: +18%", "Passive vs air: within 1 SD"],
+      "figures": ["fig1"],
+      "figure_layout": "right",
+      "evidence": [{"kind": "figure", "ref": "Fig. 1", "page": 1, "quote": "Air 1200 ops/s, passive 1210 ops/s, liquid 1416 ops/s (mean of 30 runs; error bars = 1 standard deviation).", "confidence": "high"}, {"kind": "table", "ref": "Table 1", "page": 1, "quote": "liquid | 1416 | 38", "confidence": "high"}],
+      "notes": "Point at the liquid bar first, then air. The takeaway is the gap, not the absolute numbers. Note the error bars are one SD — passive sits inside air's spread, so do not claim passive helps. If asked about significance, the paper reports SD not a formal test; be honest about that."
+    },
+    {
+      "id": "s05", "role": "conclusion",
+      "claim": "Liquid cooling is preferable for high-ambient deployments",
+      "bullets": ["18% sustained advantage at 40 °C", "Passive ≈ air in this bench"],
+      "evidence": [{"kind": "section", "ref": "Section 4", "page": 1, "quote": "The result suggests liquid cooling is preferable for high-ambient deployments.", "confidence": "high"}],
+      "notes": "Land the single message: for hot environments, liquid cooling buys a real throughput margin. Keep the paper's hedge — it 'suggests', not 'proves'. Transition to limits so the audience knows the boundary before Q&A."
+    },
+    {
+      "id": "s06", "role": "limits",
+      "claim": "Claim is bounded: one bench, n=30, 10-min load only",
+      "bullets": ["Single bench, n = 30 per regime", "10-minute load; no long-term drift", "18% specific to this setup"],
+      "evidence": [{"kind": "section", "ref": "Section 5", "page": 1, "quote": "Single bench, n = 30 per regime, 10-minute load only; long-term drift and other ambients were not tested.", "confidence": "high"}],
+      "notes": "Be upfront: this is one bench and a short load, so do not over-generalize the 18%. If asked about other temperatures or longer runs, those are explicitly untested — offer them as future work rather than guessing."
+    }
+  ]
+}

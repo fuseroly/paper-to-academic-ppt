@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "evidence_map",
+  "description": "Per-slide traceability to the paper. Produced by assemble_result.py from page_plan.json + extracted inventory.",
+  "type": "object",
+  "required": ["case_id", "slides"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "claim", "evidence"],
+        "properties": {
+          "slide_id": {"type": "string"},
+          "role": {"type": "string"},
+          "claim": {"type": "string"},
+          "figures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "kind": {"type": "string"},
+                "number": {"type": "string"},
+                "page": {"type": "integer"},
+                "caption": {"type": "string"},
+                "confidence": {"type": "string"},
+                "resolved": {"type": "boolean", "description": "false = cited figure not found in inventory; must be fixed"}
+              }
+            }
+          },
+          "evidence": {"type": "array"},
+          "source_quotes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

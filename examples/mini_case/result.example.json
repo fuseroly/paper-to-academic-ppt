@@ -1,0 +1,49 @@
+{
+  "_comment": "ILLUSTRATIVE example result.json shape for the synthetic mini_case. NOT a formal case answer. Paths/values are示意.",
+  "case_id": "mini-example-001",
+  "status": "success",
+  "generated_at": "2026-12-26T00:00:00+00:00",
+  "artifacts": {
+    "presentation.pptx": "presentation.pptx",
+    "preview.pdf": "preview.pdf",
+    "previews": ["previews/slide-01.png", "previews/slide-02.png"],
+    "evidence_map.json": "evidence_map.json",
+    "page_plan.json": "page_plan.json",
+    "validation_report.json": "validation_report.json",
+    "render_report.json": "render_report.json",
+    "build_log.json": "build_log.json",
+    "speaker_notes.md": "speaker_notes.md"
+  },
+  "sources": {
+    "materials": [{"path": "paper_excerpt.md", "role": "paper"}],
+    "template": null,
+    "starting_deck": null,
+    "tools": {"python": "3.x", "render_method": "libreoffice-export"}
+  },
+  "constraints": {"audience": "group meeting", "time_minutes": 8, "max_slides": 8, "language": "en"},
+  "uncertainty": [],
+  "changes": [],
+  "limitations": ["Synthetic example; not real research."],
+  "slide_count": 6,
+  "storyline": [
+    {"slide": "s01", "role": "title", "claim": "Liquid cooling sustains widget throughput at high ambient"},
+    {"slide": "s04", "role": "evidence", "claim": "Liquid cooling yields 18% higher throughput than air"}
+  ],
+  "output_contract": {
+    "presentation": "editable pptx path",
+    "preview_pdf": "rendered pdf path",
+    "evidence_map": "per-slide source mapping",
+    "summary": "one-paragraph storyline summary (semantic, model-written)",
+    "claims": "list of per-slide claims (semantic)",
+    "limitations": "paper + conversion limitations (semantic)"
+  },
+  "output_contract_coverage": {
+    "presentation": "presentation.pptx",
+    "preview_pdf": "preview.pdf",
+    "evidence_map": "evidence_map.json",
+    "summary": "At 40 °C ambient, a controlled bench (n=30/regime) shows liquid cooling sustains 18% higher throughput than air (1416 vs 1200 ops/s), while passive cooling is within one SD of air. The claim is bounded to this bench and 10-minute load. (model-written)",
+    "claims": ["Liquid cooling sustains widget throughput at high ambient", "Liquid cooling yields 18% higher throughput than air"],
+    "limitations": "Single bench, n=30/regime, 10-minute load only; long-term drift and other ambients untested. Conversion: figures cited from synthetic excerpt. (model-written)"
+  },
+  "needs_model_fields": []
+}

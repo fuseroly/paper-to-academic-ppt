@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "page_plan",
+  "description": "Page-level plan written by the model. One claim per slide; every figure id must exist in the extracted inventory; every number/unit must be verbatim from the source.",
+  "type": "object",
+  "required": ["deck", "slides"],
+  "properties": {
+    "deck": {
+      "type": "object",
+      "required": ["title", "language"],
+      "properties": {
+        "title": {"type": "string"},
+        "subtitle": {"type": "string"},
+        "authors": {"type": "string", "description": "Paper authors, verbatim; presenter line optional"},
+        "venue": {"type": "string"},
+        "date": {"type": "string"},
+        "language": {"type": "string", "description": "Match the case language, e.g. zh or en"},
+        "audience": {"type": "string"},
+        "time_minutes": {"type": "number"},
+        "footer": {"type": "string", "description": "Short running footer; in template mode the template footer wins"}
+      }
+    },
+    "mode": {"type": "string", "enum": ["build", "adapt"], "default": "build"},
+    "slides": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "claim", "notes", "evidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^s[0-9]{2,3}$"},
+          "role": {"type": "string", "enum": ["title", "problem", "method", "evidence", "conclusion", "limits", "section", "backup"]},
+          "claim": {"type": "string", "description": "One-sentence page claim; becomes the headline"},
+          "title": {"type": "string", "description": "Optional shorter headline (<=60 chars); defaults to claim"},
+          "bullets": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
+          "figures": {"type": "array", "items": {"type": "string"}, "description": "Inventory ids, e.g. fig3, tab1"},
+          "figure_layout": {"type": "string", "enum": ["right", "bottom", "full", "pair"]},
+          "table": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "rows": {"type": "array", "items": {"type": "array"}},
+              "max_rows": {"type": "integer", "default": 8}
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["kind", "ref"],
+              "properties": {
+                "kind": {"type": "string", "enum": ["figure", "table", "section", "quote", "equation", "data"]},
+                "ref": {"type": "string", "description": "e.g. 'Fig. 3', 'Table 2', 'Section 4.1'"},
+                "page": {"type": "integer", "description": "1-based PDF page"},
+                "quote": {"type": "string", "description": "Verbatim source sentence(s) supporting the claim"},
+                "source_tag": {"type": "string"},
+                "confidence": {"type": "string", "enum": ["high", "medium", "low", "assumed"]}
+              }
+            }
+          },
+          "notes": {"type": "string", "description": "Speaker notes: transition, emphasis, conditions/limits, Q&A backup. Must NOT restate slide text."},
+          "layout_hint": {"type": "string", "description": "Template layout name when a template is provided"},
+          "adapt": {
+            "type": "object",
+            "description": "Only for mode=adapt: which starting-deck slide/shapes to rewrite",
+            "properties": {
+              "slide_index": {"type": "integer"},
+              "shapes": {"type": "object", "additionalProperties": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

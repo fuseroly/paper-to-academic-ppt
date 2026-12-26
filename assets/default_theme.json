@@ -1,0 +1,39 @@
+{
+  "name": "academic-default",
+  "note": "Used only when the case provides no template. Template mode never overrides the provided master/layouts/footer.",
+  "slide_size_in": [13.333, 7.5],
+  "colors": {
+    "bg": "FFFFFF",
+    "ink": "1F2937",
+    "accent": "0F4C81",
+    "muted": "6B7280",
+    "rule": "0F4C81",
+    "warn_bg": "FFF3CD"
+  },
+  "fonts": {
+    "title": "Calibri",
+    "body": "Calibri",
+    "cjk_candidates": ["Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Zen Hei", "SimHei", "Arial Unicode MS"]
+  },
+  "sizes_pt": {
+    "deck_title": 36,
+    "slide_headline": 28,
+    "body": 20,
+    "caption": 11,
+    "footer": 10
+  },
+  "floors_pt": {
+    "title": 26,
+    "body": 18,
+    "caption": 11,
+    "footer": 9
+  },
+  "density": {
+    "max_bullets": 5,
+    "max_bullet_chars_latin": 90,
+    "max_bullet_chars_cjk": 45,
+    "max_headline_chars": 60,
+    "notes_words_range": [60, 120],
+    "notes_cjk_chars_range": [100, 200]
+  }
+}

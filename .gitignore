@@ -1,0 +1,17 @@
+# credentials / secrets — never commit
+*.env
+playground-env.ps1
+*token*
+*credential*
+.playground/
+# python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+# large downloaded inputs (regenerate via tests/fetch_paper.py)
+*.pdf
+!demo/preview.pdf
+# OS / editor
+.DS_Store
+Thumbs.db

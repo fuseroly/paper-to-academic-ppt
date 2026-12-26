@@ -1,0 +1,32 @@
+{
+  "_comment": "Skeleton of result.json produced by assemble_result.py. output_contract_coverage maps EVERY field of the case's output_contract; entries with _needs_model must be filled by the agent before final submission. This file is a schema illustration, not a case answer.",
+  "case_id": "<from case.json>",
+  "status": "success | partial | failed",
+  "generated_at": "<UTC ISO8601>",
+  "artifacts": {
+    "presentation.pptx": "presentation.pptx",
+    "preview.pdf": "preview.pdf",
+    "previews": ["previews/slide-01.png"],
+    "evidence_map.json": "evidence_map.json",
+    "page_plan.json": "page_plan.json",
+    "validation_report.json": "validation_report.json",
+    "render_report.json": "render_report.json",
+    "build_log.json": "build_log.json",
+    "speaker_notes.md": "speaker_notes.md"
+  },
+  "sources": {
+    "materials": [],
+    "template": null,
+    "starting_deck": null,
+    "tools": {"python": "", "modules": {}, "binaries": {}, "renderer": null, "render_method": ""}
+  },
+  "constraints": {},
+  "uncertainty": [],
+  "changes": [],
+  "limitations": [],
+  "slide_count": 0,
+  "storyline": [],
+  "output_contract": "<verbatim from case.json>",
+  "output_contract_coverage": {"<field>": "<artifact path or model-written value>"},
+  "needs_model_fields": []
+}

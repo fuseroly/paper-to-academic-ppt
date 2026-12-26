@@ -1,0 +1,9 @@
+{
+  "pptx": "D:\\bohrium\\workspace\\workspace-02\\ppt-c7b80f0d\\testrun\\out\\presentation.pptx",
+  "method": "schematic",
+  "renderer": null,
+  "pages": 10,
+  "warnings": [
+    "No office renderer available; previews are SCHEMATIC layout drawings from build_model.json, clearly labeled on every page. Not a renderer export."
+  ]
+}

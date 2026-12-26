@@ -1,0 +1,142 @@
+{
+  "case_id": "test-attention-001",
+  "status": "success",
+  "generated_at": "2026-12-26T10:49:41+00:00",
+  "artifacts": {
+    "presentation.pptx": "presentation.pptx",
+    "preview.pdf": "preview.pdf",
+    "evidence_map.json": "evidence_map.json",
+    "page_plan.json": "page_plan.json",
+    "validation_report.json": "validation_report.json",
+    "render_report.json": "render_report.json",
+    "build_log.json": "build_log.json",
+    "speaker_notes.md": "speaker_notes.md",
+    "previews": [
+      "previews/slide-01.png",
+      "previews/slide-02.png",
+      "previews/slide-03.png",
+      "previews/slide-04.png",
+      "previews/slide-05.png",
+      "previews/slide-06.png",
+      "previews/slide-07.png",
+      "previews/slide-08.png",
+      "previews/slide-09.png",
+      "previews/slide-10.png"
+    ]
+  },
+  "sources": {
+    "materials": [
+      {
+        "path": "D:\\bohrium\\workspace\\workspace-02\\ppt-c7b80f0d\\testrun\\case_input\\paper.pdf",
+        "name": "paper.pdf",
+        "ext": ".pdf",
+        "bytes": 2215244,
+        "role": "paper"
+      }
+    ],
+    "template": null,
+    "starting_deck": null,
+    "tools": {
+      "python": null,
+      "modules": null,
+      "binaries": null,
+      "renderer": null,
+      "render_method": "schematic"
+    }
+  },
+  "constraints": {
+    "audience": "ML reading group (mixed background)",
+    "language": "en",
+    "time_minutes": 12,
+    "max_slides": 10
+  },
+  "uncertainty": [
+    {
+      "kind": "render",
+      "detail": "No office renderer available; previews are SCHEMATIC layout drawings from build_model.json, clearly labeled on every page. Not a renderer export."
+    }
+  ],
+  "changes": [],
+  "limitations": [],
+  "slide_count": 10,
+  "storyline": [
+    {
+      "slide": "s01",
+      "role": "title",
+      "claim": "Attention Is All You Need: the Transformer"
+    },
+    {
+      "slide": "s02",
+      "role": "problem",
+      "claim": "Recurrent models are sequential, blocking parallelization"
+    },
+    {
+      "slide": "s03",
+      "role": "method",
+      "claim": "Transformer replaces recurrence with multi-head self-attention"
+    },
+    {
+      "slide": "s04",
+      "role": "method",
+      "claim": "The full architecture stacks attention and feed-forward blocks"
+    },
+    {
+      "slide": "s05",
+      "role": "evidence",
+      "claim": "28.4 BLEU on WMT14 EN-DE, beating ensembles by over 2.0"
+    },
+    {
+      "slide": "s06",
+      "role": "evidence",
+      "claim": "Attention lowers per-layer complexity and sequential ops"
+    },
+    {
+      "slide": "s07",
+      "role": "evidence",
+      "claim": "Ablations confirm attention heads and components matter"
+    },
+    {
+      "slide": "s08",
+      "role": "evidence",
+      "claim": "The Transformer generalizes to constituency parsing"
+    },
+    {
+      "slide": "s09",
+      "role": "conclusion",
+      "claim": "First attention-only transduction model, new state of the art"
+    },
+    {
+      "slide": "s10",
+      "role": "limits",
+      "claim": "Boundaries: tuned hyperparameters, qualitative attention views"
+    }
+  ],
+  "output_contract": {
+    "presentation": "editable pptx path",
+    "preview_pdf": "rendered pdf path",
+    "evidence_map": "per-slide source mapping",
+    "summary": "one-paragraph storyline summary (semantic)",
+    "claims": "list of per-slide claims (semantic)",
+    "limitations": "paper + conversion limitations (semantic)"
+  },
+  "output_contract_coverage": {
+    "presentation": "presentation.pptx",
+    "preview_pdf": "preview.pdf",
+    "evidence_map": "evidence_map.json",
+    "summary": "The Transformer is the first sequence-transduction model based entirely on attention, replacing recurrence with multi-head self-attention. On WMT14 English-to-German it reaches 28.4 BLEU, beating prior best including ensembles by over 2.0 BLEU, trained in 3.5 days on 8 P100 GPUs; it also sets a new state of the art on English-to-French and generalizes to constituency parsing. The claim is bounded to these tasks and the paper's decoding/tuning setup.",
+    "claims": [
+      "Attention Is All You Need: the Transformer",
+      "Recurrent models are sequential, blocking parallelization",
+      "Transformer replaces recurrence with multi-head self-attention",
+      "The full architecture stacks attention and feed-forward blocks",
+      "28.4 BLEU on WMT14 EN-DE, beating ensembles by over 2.0",
+      "Attention lowers per-layer complexity and sequential ops",
+      "Ablations confirm attention heads and components matter",
+      "The Transformer generalizes to constituency parsing",
+      "First attention-only transduction model, new state of the art",
+      "Boundaries: tuned hyperparameters, qualitative attention views"
+    ],
+    "limitations": "Paper: hyperparameters chosen on the development set; results use checkpoint averaging and beam search; attention visualizations are qualitative examples; non-text modalities and very long inputs are left as future work. Note an internal inconsistency: the abstract reports 41.8 BLEU for EN-FR while Section 6.1 reports 41.0. Conversion: figures/tables cited from the PDF; local previews are schematic (no LibreOffice on the authoring machine)."
+  },
+  "needs_model_fields": []
+}

@@ -1,0 +1,56 @@
+{
+  "pptx": "D:\\bohrium\\workspace\\workspace-02\\ppt-c7b80f0d\\testrun\\out\\presentation.pptx",
+  "backend": "python-pptx",
+  "checks": [
+    {
+      "name": "slide-budget",
+      "status": "pass",
+      "details": "10 slides (limit 10)"
+    },
+    {
+      "name": "storyline-coverage",
+      "status": "pass",
+      "details": "roles present: ['conclusion', 'evidence', 'limits', 'method', 'problem', 'title']"
+    },
+    {
+      "name": "figure-refs",
+      "status": "pass",
+      "details": "6 figure refs all resolve; inventory has 9 items"
+    },
+    {
+      "name": "text-overflow",
+      "status": "pass",
+      "details": "no estimated overflow at recorded sizes"
+    },
+    {
+      "name": "notes-presence",
+      "status": "pass",
+      "details": "all content slides have notes"
+    },
+    {
+      "name": "notes-duplication",
+      "status": "pass",
+      "details": "notes do not duplicate slide text"
+    },
+    {
+      "name": "numeric-provenance",
+      "status": "pass",
+      "details": "all slide numbers found in source text/captions"
+    },
+    {
+      "name": "template-integrity",
+      "status": "pass",
+      "details": "no template provided (default theme)"
+    },
+    {
+      "name": "fonts-used",
+      "status": "pass",
+      "details": [
+        "Calibri"
+      ]
+    }
+  ],
+  "hard_failures": 0,
+  "review_items": [],
+  "verdict": "pass"
+}

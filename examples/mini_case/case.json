@@ -1,0 +1,19 @@
+{
+  "_comment": "SYNTHETIC minimal example — illustrates the interface only. NOT a formal test case or a real paper. The real platform cases are provided by the organizer at runtime.",
+  "case_id": "mini-example-001",
+  "language": "en",
+  "audience": "group meeting (mixed background)",
+  "time_minutes": 8,
+  "max_slides": 8,
+  "materials": [
+    {"path": "paper_excerpt.md", "role": "paper", "note": "synthetic text excerpt; a real run provides a PDF"}
+  ],
+  "output_contract": {
+    "presentation": "editable pptx path",
+    "preview_pdf": "rendered pdf path",
+    "evidence_map": "per-slide source mapping",
+    "summary": "one-paragraph storyline summary (semantic, model-written)",
+    "claims": "list of per-slide claims (semantic)",
+    "limitations": "paper + conversion limitations (semantic)"
+  }
+}
